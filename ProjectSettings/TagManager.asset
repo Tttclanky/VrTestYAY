@@ -5,16 +5,19 @@ TagManager:
   serializedVersion: 3
   tags:
   - Anchor
+  - Bullet
+  - Ground
+  - gun
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Player
   - Water
   - UI
-  - 
-  - 
-  - 
+  - Gun
+  - Bullet
+  - Ground
   - 
   - 
   - 
