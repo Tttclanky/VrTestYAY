@@ -21,6 +21,8 @@ public class SimpleShoot : MonoBehaviour
     [Tooltip("Specify time to destory the casing object")] [SerializeField] private float destroyTimer = 2f;
     [Tooltip("Bullet Speed")] [SerializeField] private float shotPower = 500f;
     [Tooltip("Casing Ejection Speed")] [SerializeField] private float ejectPower = 150f;
+     public AudioSource audioSource;
+    public AudioClip soundEffect;
 
 
     void Start()
@@ -48,6 +50,7 @@ public class SimpleShoot : MonoBehaviour
                 gunAnimator.SetTrigger("Fire");
             Debug.Log("hi");
                 Debug.Log("Right trigger pressed!");
+                audioSource.Play();
             }
             else if(triggerValue < 0.1f)
             {
