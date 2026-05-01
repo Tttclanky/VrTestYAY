@@ -788,9 +788,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02383eec4cb579643b0f0cad478d9bf2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalAutoConnect
-  hostIP: 172.20.10.2
+  hostIP: 127.0.0.1
   port: 7777
-  connectionTimeout: 5
+  connectionTimeout: 9
   statusText: {fileID: 1681184616}
 --- !u!1 &173305569
 GameObject:
@@ -8437,15 +8437,15 @@ MonoBehaviour:
   m_ProtocolType: 0
   m_UseWebSockets: 0
   m_UseEncryption: 0
-  m_MaxPacketQueueSize: 326
-  m_MaxPayloadSize: 7947
+  m_MaxPacketQueueSize: 128
+  m_MaxPayloadSize: 6144
   m_HeartbeatTimeoutMS: 500
   m_ConnectTimeoutMS: 1000
   m_MaxConnectAttempts: 60
   m_DisconnectTimeoutMS: 30000
   ConnectionData:
-    Address: 192.168.22.11
-    Port: 12345
+    Address: 127.0.0.1
+    Port: 7777
     WebSocketPath: /
     ServerListenAddress: 0.0.0.0
     ClientBindPort: 0
@@ -8469,10 +8469,9 @@ MonoBehaviour:
   NetworkConfig:
     ProtocolVersion: 0
     NetworkTransport: {fileID: 1422847104}
-    PlayerPrefab: {fileID: 430285557273465589, guid: ce5c2251d70caf148bbad13bb99ebf54, type: 3}
+    PlayerPrefab: {fileID: 0}
     Prefabs:
       NetworkPrefabsLists:
-      - {fileID: 11400000, guid: d0cf1e40cc2dda94f90959eadc140a0b, type: 2}
       - {fileID: 11400000, guid: d0cf1e40cc2dda94f90959eadc140a0b, type: 2}
     TickRate: 30
     ClientConnectionBufferTimeout: 10

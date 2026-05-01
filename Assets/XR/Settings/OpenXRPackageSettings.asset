@@ -592,8 +592,18 @@ MonoBehaviour:
   features:
   - {fileID: 8736661028334727731}
   - {fileID: 3598254934845347770}
+  - {fileID: -7067995009811156377}
+  - {fileID: -7119639558755329217}
   - {fileID: 1170704673688743257}
+  - {fileID: 6487065762604496825}
+  - {fileID: -3508330510191693410}
+  - {fileID: 2269960343706072128}
   - {fileID: 5153017048313567732}
+  - {fileID: 4611155939725858734}
+  - {fileID: -2814732773195832326}
+  - {fileID: -3895491031721317654}
+  - {fileID: 3973474762091729552}
+  - {fileID: 3390951143260413706}
   - {fileID: 6481653220666705815}
   - {fileID: 7393116930172532905}
   - {fileID: 744375598501864353}
@@ -1639,7 +1649,7 @@ MonoBehaviour:
   nameUi: 'Android XR: AR Anchor'
   version: 0.1.0
   featureIdInternal: com.unity.openxr.feature.arfoundation-androidxr-anchor
-  openxrExtensionStrings: XR_ANDROID_trackables XR_ANDROID_device_anchor_persistence
+  openxrExtensionStrings: XR_ANDROID_trackables
   company: Unity Technologies
   priority: 0
   targetOpenXRApiVersion: 
@@ -2947,7 +2957,7 @@ MonoBehaviour:
   nameUi: 'Android XR: AR Anchor'
   version: 0.1.0
   featureIdInternal: com.unity.openxr.feature.arfoundation-androidxr-anchor
-  openxrExtensionStrings: XR_ANDROID_trackables XR_ANDROID_device_anchor_persistence
+  openxrExtensionStrings: XR_ANDROID_trackables
   company: Unity Technologies
   priority: 0
   targetOpenXRApiVersion: 
