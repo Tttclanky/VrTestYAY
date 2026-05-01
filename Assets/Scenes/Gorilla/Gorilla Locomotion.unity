@@ -741,6 +741,7 @@ GameObject:
   m_Component:
   - component: {fileID: 160841517}
   - component: {fileID: 160841518}
+  - component: {fileID: 160841519}
   m_Layer: 0
   m_Name: GameObject
   m_TagString: Untagged
@@ -775,6 +776,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03509ff790b464fa3b0772d49c39886b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NetworkStartUI
+--- !u!114 &160841519
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 160841516}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02383eec4cb579643b0f0cad478d9bf2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalAutoConnect
+  hostIP: 172.20.10.2
+  port: 7777
+  connectionTimeout: 5
+  statusText: {fileID: 1681184616}
 --- !u!1 &173305569
 GameObject:
   m_ObjectHideFlags: 0
