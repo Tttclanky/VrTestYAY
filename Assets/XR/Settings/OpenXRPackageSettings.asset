@@ -592,8 +592,18 @@ MonoBehaviour:
   features:
   - {fileID: 8736661028334727731}
   - {fileID: 3598254934845347770}
+  - {fileID: -7067995009811156377}
+  - {fileID: -7119639558755329217}
   - {fileID: 1170704673688743257}
+  - {fileID: 6487065762604496825}
+  - {fileID: -3508330510191693410}
+  - {fileID: 2269960343706072128}
   - {fileID: 5153017048313567732}
+  - {fileID: 4611155939725858734}
+  - {fileID: -2814732773195832326}
+  - {fileID: -3895491031721317654}
+  - {fileID: 3973474762091729552}
+  - {fileID: 3390951143260413706}
   - {fileID: 6481653220666705815}
   - {fileID: 7393116930172532905}
   - {fileID: 744375598501864353}
@@ -1266,8 +1276,8 @@ MonoBehaviour:
   features:
   - {fileID: 7011443450567333355}
   - {fileID: -671281728444007487}
-  - {fileID: 9009268619114624311}
-  - {fileID: 2389241349204572009}
+  - {fileID: 8495290053824661017}
+  - {fileID: 3948420426427171353}
   - {fileID: 8980318060753866109}
   - {fileID: -6559185765804338520}
   - {fileID: -4756202077021157709}
@@ -1278,7 +1288,7 @@ MonoBehaviour:
   - {fileID: 348827886137839178}
   - {fileID: -7499073031166464939}
   - {fileID: 7666556398442971420}
-  - {fileID: 7326763542535050775}
+  - {fileID: 8999981733108067078}
   - {fileID: 8727473654571893443}
   - {fileID: -4363231183632145407}
   - {fileID: -1214223305509136874}
@@ -1639,7 +1649,7 @@ MonoBehaviour:
   nameUi: 'Android XR: AR Anchor'
   version: 0.1.0
   featureIdInternal: com.unity.openxr.feature.arfoundation-androidxr-anchor
-  openxrExtensionStrings: XR_ANDROID_trackables XR_ANDROID_device_anchor_persistence
+  openxrExtensionStrings: XR_ANDROID_trackables
   company: Unity Technologies
   priority: 0
   targetOpenXRApiVersion: 
@@ -2947,7 +2957,7 @@ MonoBehaviour:
   nameUi: 'Android XR: AR Anchor'
   version: 0.1.0
   featureIdInternal: com.unity.openxr.feature.arfoundation-androidxr-anchor
-  openxrExtensionStrings: XR_ANDROID_trackables XR_ANDROID_device_anchor_persistence
+  openxrExtensionStrings: XR_ANDROID_trackables
   company: Unity Technologies
   priority: 0
   targetOpenXRApiVersion: 
