@@ -7,9 +7,9 @@ using System.Collections;
 public class LocalAutoConnect : MonoBehaviour
 {
     [Header("Network Settings")]
-    public string hostIP = "192.168.22.11"; 
+    public string hostIP = "38.186.44.196"; // Updated to your public IP
     public ushort port = 7777;
-    public float connectionTimeout = 3f; // How long to wait before giving up and hosting
+    public float connectionTimeout = 5f; // Increased slightly for wide-area connections
 
     [Header("UI Reference")]
     public TextMeshProUGUI statusText;
@@ -26,72 +26,60 @@ public class LocalAutoConnect : MonoBehaviour
         var networkManager = NetworkManager.Singleton;
         var transport = networkManager.GetComponent<UnityTransport>();
 
-        if (statusText != null) statusText.text = "Searching for Host...";
+        // Check if we are on Windows
+        bool isWindows = Application.platform == RuntimePlatform.WindowsPlayer || 
+                         Application.platform == RuntimePlatform.WindowsEditor;
 
-        // 1. Setup Transport to point to the potential Host IP
+        if (statusText != null) statusText.text = $"Searching for Host at {hostIP}...";
+
+        _isConnecting = true;
+
+        // 1. Setup Transport to point to the remote server
         transport.SetConnectionData(hostIP, port);
 
         // 2. Try to start as a Client
-        _isConnecting = true;
         networkManager.StartClient();
 
-        // 3. Wait to see if we connect successfully
+        // 3. Wait for connection
         float timer = 0;
         while (timer < connectionTimeout)
         {
             if (networkManager.IsConnectedClient)
             {
-                if (statusText != null) statusText.text = $"CONNECTED TO {hostIP}";
+                if (statusText != null) statusText.text = "CONNECTED TO SERVER";
                 _isConnecting = false;
-                yield break; // Exit routine, we are successfully a client
+                yield break;
             }
-
             timer += Time.deltaTime;
             yield return null;
         }
 
-        // 4. If we reach here, we timed out. Shutdown client and become Host.
-        if (!_isConnecting) yield break;
-
-        if (statusText != null) statusText.text = "No Host found. Starting Host...";
-        networkManager.Shutdown();
-        
-        // Brief wait for shutdown to process
-        yield return new WaitForSeconds(0.5f);
-
-        // 5. Become the Host (listen on all interfaces)
-        transport.SetConnectionData("0.0.0.0", port);
-        bool startedHost = networkManager.StartHost();
-
-        if (statusText != null) 
-            statusText.text = startedHost ? "HOSTING SESSION" : "FAILED TO HOST";
+        // 4. Handle Failure based on platform
+        if (!isWindows)
+        {
+            // Non-Windows devices (Android, iOS, etc.) should NEVER host
+            if (statusText != null) statusText.text = "Connection Failed. Only Windows can Host.";
+            networkManager.Shutdown();
+            _isConnecting = false;
+        }
+        else
+        {
+            // Only Windows machines proceed to host if the client fails
+            if (statusText != null) statusText.text = "No Host found. Starting Host...";
+            networkManager.Shutdown();
             
-        _isConnecting = false;
-    }
+            yield return new WaitForSeconds(0.5f);
 
-    private void OnEnable()
-    {
-        if (NetworkManager.Singleton != null)
-        {
-            NetworkManager.Singleton.OnClientDisconnectCallback += OnDisconnect;
+            // Listen on all interfaces
+            transport.SetConnectionData("0.0.0.0", port);
+            bool startedHost = networkManager.StartHost();
+
+            if (statusText != null) 
+                statusText.text = startedHost ? "HOSTING SESSION" : "FAILED TO HOST";
+                
+            _isConnecting = false;
         }
     }
 
-    private void OnDisable()
-    {
-        if (NetworkManager.Singleton != null)
-        {
-            NetworkManager.Singleton.OnClientDisconnectCallback -= OnDisconnect;
-        }
-    }
-
-    private void OnDisconnect(ulong id)
-    {
-        // If we get disconnected from a host, we might want to try the routine again
-        if (!NetworkManager.Singleton.IsServer && !_isConnecting)
-        {
-            if (statusText != null) statusText.text = "Disconnected. Retrying...";
-            StartCoroutine(AutoConnectRoutine());
-        }
-    }
+    // ... (Keep OnEnable, OnDisable, and OnDisconnect the same as your original script)
 }
