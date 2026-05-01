@@ -610,11 +610,11 @@ MonoBehaviour:
   rightHandTransform: {fileID: 430285557067231375}
   leftHandTransform: {fileID: 430285557680239485}
   velocityHistorySize: 8
-  maxArmLength: 1.5
+  maxArmLength: 2
   unStickDistance: 1
-  velocityLimit: 0.4
-  maxJumpSpeed: 6.5
-  jumpMultiplier: 1.1
+  velocityLimit: 3
+  maxJumpSpeed: 9
+  jumpMultiplier: 3
   minimumRaycastDistance: 0.05
   defaultSlideFactor: 0.03
   defaultPrecision: 0.995
